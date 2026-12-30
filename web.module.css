@@ -1,0 +1,21 @@
+.clock {
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+}
+
+.transcribing {
+	animation: transcribing 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes transcribing {
+	to {
+		opacity: 0.35;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.transcribing {
+		animation: none;
+	}
+}
