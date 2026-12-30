@@ -26,6 +26,11 @@ const TRANSCRIBING = `button[aria-label="Transcribing…"]`;
 const FIELD = "[data-composer-field]";
 const TONE = `
 	window.tracks = [];
+	// As the standard has it and Firefox does: a recorder that has stopped names no type.
+	const type = Object.getOwnPropertyDescriptor(MediaRecorder.prototype, "mimeType").get;
+	Object.defineProperty(MediaRecorder.prototype, "mimeType", {
+		get() { return this.state === "inactive" ? "" : type.call(this); },
+	});
 	navigator.mediaDevices.getUserMedia = async () => {
 		const audio = new AudioContext();
 		const tone = audio.createOscillator();

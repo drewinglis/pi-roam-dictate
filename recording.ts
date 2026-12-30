@@ -27,7 +27,8 @@ export async function record(signal: AbortSignal): Promise<Recording> {
 			recorder.ondataavailable = ({ data }) => parts.push(data);
 			recorder.onstop = () => {
 				release();
-				resolve(new Blob(parts, { type: recorder.mimeType }));
+				// Not the recorder's own type: some browsers clear it when it stops.
+				resolve(new Blob(parts, { type: parts[0]?.type ?? "" }));
 			};
 		});
 		recorder.start();

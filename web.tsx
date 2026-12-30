@@ -54,7 +54,12 @@ function Dictate({ insert, focus }: ComposerButtonProps) {
 			if (held === undefined) throw new Error("dictate: the server is out of reach");
 			return held.plain.address({}, ctx);
 		});
-		return address.kind === "done" ? send(address.value.url, audio, signal) : { kind: "failed", why: "failed" };
+		if (address.kind === "done") return send(address.value.url, audio, signal);
+		reportError(
+			"dictate: no address to send a recording to",
+			new Error(address.kind === "failed" ? address.error : "busy"),
+		);
+		return { kind: "failed", why: "failed" };
 	};
 	// A recording outlives the render it began in: what follows it uses the latest one's.
 	const latest = useRef({ insert, wordsIn });
@@ -147,8 +152,10 @@ function Clock({ onEnd }: { readonly onEnd: () => void }) {
 async function send(url: string, audio: Blob, signal: AbortSignal): Promise<Answer> {
 	try {
 		const response = await fetch(url, { method: "POST", body: audio, signal });
-		if (response.headers.get("content-type")?.startsWith("application/json") !== true)
+		if (response.headers.get("content-type")?.startsWith("application/json") !== true) {
+			reportError("dictate: a recording was refused", new Error(`${response.status} for type "${audio.type}"`));
 			return { kind: "failed", why: response.status === 413 ? "too-large" : "failed" };
+		}
 		return (await response.json()) as Answer;
 	} catch (error) {
 		if (!signal.aborted) reportError("dictate: a recording could not be sent", error);
