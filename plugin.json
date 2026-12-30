@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "drewinglis.dictate",
+	"version": "0.1.0",
+	"title": "Dictate",
+	"description": "Adds a microphone button to the message box: what you say is transcribed by a speech-to-text server you choose and put at the caret.",
+	"icon": "chat_bubble",
+	"requires": ["pi.sign-in", "pi.transcript"]
+}
