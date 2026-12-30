@@ -40,11 +40,11 @@ npm install --ignore-scripts
 npm run format
 npm run check
 npm test
-CHROMIUM_BIN=$(which chromium) npm run test:browser
+npm run test:browser
 ```
 
 `npm test` runs the route on a real Pi Roam server, in front of a stand-in speech-to-text server. `npm run test:browser`
-records a tone in Chromium. Set `PI_ROAM_SHOTS` to a folder to get screenshots.
+records a tone in Chrome or Chromium, named by `CHROMIUM_BIN` if it isn't on the `PATH`. Set `PI_ROAM_SHOTS` to a folder to get screenshots.
 
 On NixOS, npm's Biome binary doesn't run: set `BIOME_BINARY` to one from nixpkgs or Biome's static `musl` build.
 
